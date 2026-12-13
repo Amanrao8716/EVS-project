@@ -23,7 +23,13 @@ export function ProjectIntro() {
       const height = window.innerHeight;
       const bounds = hero.current.getBoundingClientRect();
       const progress = Math.max(0, Math.min(1, -bounds.top / height));
-      element.style.setProperty('--intro-progress', reduced.matches ? 0 : progress);
+      const scrollProgress = reduced.matches ? 0 : progress;
+      element.style.setProperty('--intro-progress', scrollProgress);
+      element.style.setProperty('--intro-zoom', 1 + scrollProgress * 0.1);
+      element.style.setProperty('--intro-heading-y', `${scrollProgress * -75}px`);
+      element.style.setProperty('--intro-heading-opacity', 1 - scrollProgress * 0.85);
+      element.style.setProperty('--intro-orbit-scale', 1 - scrollProgress * 0.15);
+      element.style.setProperty('--intro-orbit-opacity', 1 - scrollProgress * 0.8);
       const remaining = Math.max(1, document.documentElement.scrollHeight - height);
       element.style.setProperty('--intro-read', window.scrollY / remaining);
       const textBounds = statement.current.getBoundingClientRect();
@@ -60,7 +66,11 @@ export function ProjectIntro() {
           <img className="intro-landscape" src="/images/intro/landscape.jpg" alt="A quiet mountain lake seen through a dark rocky cave" fetchpriority="high" />
           <div className="intro-scene-shade" />
           <div className="intro-hero-heading"><p className="intro-overline">BMSIT / EVS Mini Project</p><h1 id="intro-title">Our Environmental<br className="intro-mobile-break" /> Project</h1></div>
-          <div className="intro-orbit" aria-hidden="true"><span className="intro-orbit-ring" /><div className="intro-molecule">{Array.from({ length: 17 }, (_, i) => <i key={i} style={{ '--bead-x': `${Math.sin(i * 1.25) * 68}px`, '--bead-y': `${(i - 8) * 16}px`, '--bead-delay': `${i * -0.35}s` }} />)}</div></div>
+          <div className="intro-orbit" aria-hidden="true"><span className="intro-orbit-ring" /><div className="intro-molecule">{Array.from({ length: 17 }, (_, i) => {
+            const x = Math.sin(i * 1.25) * 68;
+            const y = (i - 8) * 16;
+            return <i key={i} style={{ '--bead-x': `${x}px`, '--bead-y': `${y}px`, '--bead-mid-x': `${x * -0.8}px`, '--bead-mid-y': `${y - 12}px`, '--bead-delay': `${i * -0.35}s` }} />;
+          })}</div></div>
           <div className="intro-hero-bottom"><span>A shared planet.<br />A shared responsibility.</span><a href="#project">Scroll to explore <span className="intro-scroll-line" aria-hidden="true" /></a><span>Climate · Oceans · Land</span></div>
         </div>
       </section>
